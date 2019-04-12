@@ -1,0 +1,66 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml"
+	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui" xmlns:b="http://bootsfaces.net/ui">
+
+	<ui:define name="content">
+		<h:head>
+		<title>Poste de transformation</title>
+		</h:head>
+
+		<h:body>
+			<h:form>
+			<h3>Poste de transformation HT/MT</h3>
+
+				<div class="row">
+					<div class="form-group col-md-6">
+						<label>Code</label>
+						<p:inputText value="#{posteTransfoBean.posteTransfo.code}"
+							placeholder="code du poste" styleClass="form-control" />
+					</div>
+
+					<div class="form-group col-md-6">
+						<label>Libellé</label>
+						<p:inputText placeholder="Libellé du poste"
+							value="#{posteTransfoBean.posteTransfo.poste}"
+							styleClass="form-control" />
+					</div>
+				</div>
+
+				<div class="row">
+					<div class="col-lg-6">
+						<b:commandButton styleClass="btn btn-info" style="width:100%"
+							action="#{posteTransfoBean.savePosteTransfo}" ajax="true"
+							value="Enregistrer" update="message @form" />
+					</div>
+					<div class="col-lg-6">
+						<b:commandButton styleClass="btn btn-warning" style="width:100%"
+							ajax="true" action="#{posteTransfoBean.supprimer}"
+							value="Supprimer" update="message @form" />
+					</div>
+				</div>
+				<hr></hr>
+				<div class="row">
+					<div class="col-lg-12">
+						<p:dataTable value="#{posteTransfoBean.posteTransfos}"
+							selection="#{posteTransfoBean.posteSelected}" rowKey="#{pt.id}"
+							selectionMode="single" var="pt">
+							<p:ajax event="rowSelect" listener="#{posteTransfoBean.affect}"
+								update="@form" />
+							<p:column headerText="Code">
+                              #{pt.code}
+							</p:column>
+							<p:column headerText="Libellé">
+                              #{pt.poste}
+							</p:column>
+
+						</p:dataTable>
+					</div>
+				</div>
+			</h:form>
+		</h:body>
+	</ui:define>
+</ui:composition>

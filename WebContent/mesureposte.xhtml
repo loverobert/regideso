@@ -1,0 +1,64 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml"
+	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui" xmlns:b="http://bootsfaces.net/ui">
+	<ui:define name="content">
+		<h:head>
+		</h:head>
+
+		<h:body>
+			<h:form>
+			<h3>Saisie des Niveaux de Mésure par Poste</h3>
+				<div class="row">
+					<div class="form-group col-lg-6">
+						<label>Poste</label>
+						<p:autoComplete placeholder="Taper le nom du poste"
+							value="#{posteMesureBean.posteMesure.posteTransfo}" var="pm"
+							converter="#{convertTransfo}" itemValue="#{pm}"
+							itemLabel="#{pm.poste}"
+							completeMethod="#{posteMesureBean.completePoste}">
+							<p:ajax event="itemSelect"
+								listener="#{posteMesureBean.affectPoste}" />
+						</p:autoComplete>
+					</div>
+					<div class="col-lg-6 form-group">
+						<label>Code</label>
+						<p:inputText value="#{posteMesureBean.posteMesure.code}"
+							placeholder="code niv mesure" styleClass="form-control" />
+					</div>
+					<div class="col-lg-6">
+						<b:selectOneMenu label="Nature de mesure"
+							value="#{posteMesureBean.posteMesure.natureMesure}">
+							<f:selectItem itemLabel="DEPART" itemValue="1" />
+							<f:selectItem itemLabel="ARRIVEE" itemValue="2" />
+							<f:selectItem itemLabel="Service Aux" itemValue="3" />
+							<p:ajax event="change" update="@form" />
+						</b:selectOneMenu>
+					</div>
+					<div class="col-lg-6 form-group">
+						<label>Libellé</label>
+						<p:inputText value="#{posteMesureBean.posteMesure.libelle}"
+							placeholder="code niv mesure" styleClass="form-control" />
+					</div>
+					<div class="col-lg-6">
+						<b:commandButton value="Enregistrer"
+							action="#{posteMesureBean.savePosteMesure}"
+							update="message @form" ajax="true" />
+					</div>
+				</div>
+				<hr></hr>
+				<div class="col-lg-12">
+					<p:dataTable value="#{posteMesureBean.posteMesures}" var="pm">
+						<p:column headerText="Code"> #{pm.code}</p:column>
+						<p:column headerText="Nom p. de mesure">#{pm.libelle}</p:column>
+						<p:column headerText="Poste de transfo">#{pm.posteTransfo.poste}</p:column>
+						<p:column headerText="Nature">#{pm.natureMesure}</p:column>
+					</p:dataTable>
+				</div>
+			</h:form>
+		</h:body>
+	</ui:define>
+</ui:composition>

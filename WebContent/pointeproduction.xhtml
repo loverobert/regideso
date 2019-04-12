@@ -1,0 +1,108 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml"
+	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui" xmlns:b="http://bootsfaces.net/ui">
+	<ui:define name="content">
+		<h:head>
+		</h:head>
+
+		<h:body>
+			<h:form>
+			<h3>Enregistrement de la puissance en pointe</h3>
+				<div class="row">
+					<div class="form-group col-lg-6">
+					
+						<label>Unité de production</label>
+						<p:autoComplete placeholder="Taper le nom de l'unité de prod"
+							value="#{pointeProductionBean.pointeProduction.uniteProduction}"
+							var="up" converter="#{convertUnite2}" itemValue="#{up}"
+							itemLabel="#{up.libllUP}"
+							completeMethod="#{pointeProductionBean.completeUnite}">
+							<p:ajax event="itemSelect"
+								listener="#{pointeProductionBean.affect}" />
+						</p:autoComplete>
+					</div>
+					<div class="col-lg-6 form-group">
+						<label>Date et heure</label>
+						<p:inputMask mask="99-99-9999 99:99"
+							value="#{pointeProductionBean.pointeProduction.dateLecPointe}"></p:inputMask>
+					</div>
+
+					<div class="col-lg-6 form-group">
+						<label>Energie active(KWh)</label>
+						<p:inputText id="idEnergActi"
+							value="#{pointeProductionBean.pointeProduction.energieActive}"
+							placeholder="energie active" styleClass="form-control" />
+					</div>
+
+					<div class="col-lg-6 form-group">
+						<label>Energie réactive(KVarh)</label>
+						<p:inputText
+							value="#{pointeProductionBean.pointeProduction.energieReactive}"
+							placeholder="energie réactive" styleClass="form-control" />
+					</div>
+
+					<div class="col-lg-6 form-group">
+						<label>Puissance en pointe(KW)</label>
+						<p:inputText
+							value="#{pointeProductionBean.pointeProduction.puissancePointe}"
+							placeholder="puissance en pointe" styleClass="form-control" />
+					</div>
+					<div class="col-lg-6 form-group">
+						<label>Cos Phi</label>
+						<p:inputText
+							value="#{pointeProductionBean.pointeProduction.cosPhi}"
+							placeholder="puissance en pointe" styleClass="form-control" />
+					</div>
+
+					<div class="col-lg-6 form-group">
+						<label>Date lecture du cos phi</label>
+						<p:inputMask mask="99-99-9999 99:99"
+							value="#{pointeProductionBean.pointeProduction.dateLecPhi}"></p:inputMask>
+					</div>
+					
+				</div>
+				<div class="row">
+						<div class="col-lg-6">
+						<b:commandButton value="Enregistrer" styleClass="btn btn-info" style="width:100%"
+							action="#{pointeProductionBean.savePointeProd}"
+							update="message @form" ajax="true" />
+					</div>
+					<div class="col-lg-6">
+						<b:commandButton value="Générer la production de pointe" action="#{pointeProductionBean.genererPPDuJour()}"
+						 update="@form" ajax="true" styleClass="btn btn-info" style="width:100%" />
+					</div> 
+					</div>
+				
+				<hr></hr>
+				<div class="col-lg-12">
+					<p:dataTable var="pp" rowKey="#{pp.id}" selectionMode="single"
+						selection="#{pointeProductionBean.pointeProductionSelected}"
+						value="#{pointeProductionBean.pointeProductions}"
+						emptyMessage="Pas d'enregistrement">
+						<p:ajax event="rowSelect"
+							listener="#{pointeProductionBean.affect2}" update="@form" />
+						<p:column headerText="Unité de production">
+						   #{pp.uniteProduction.libllUP}
+						</p:column>
+						<p:column headerText="Date de lecture">
+						   #{pp.dateLecPointe}
+						</p:column>
+						<p:column headerText="Puissance de pointe">
+						   #{pp.puissancePointe}
+						</p:column>
+						<p:column headerText="Puissance active">
+						   #{pp.energieActive}
+						</p:column>
+						<p:column headerText="Puissance réactive">
+						   #{pp.energieReactive}
+						</p:column>
+					</p:dataTable>
+				</div>
+			</h:form>
+		</h:body>
+	</ui:define>
+</ui:composition>

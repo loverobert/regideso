@@ -1,0 +1,73 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml"
+	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui" xmlns:b="http://bootsfaces.net/ui">
+
+	<ui:define name="content">
+		<h:head>
+			<title>Liste des unités de production</title>
+		</h:head>
+
+		<h:body>
+			<h:form>
+			<h3>Liste des unités de production Electricité</h3>
+				 
+				<div class="row">
+					<div class="content">
+						<div class="col-lg-3">
+							<p:commandButton value="Imprimer"  style="width:100%"  >
+								<p:printer target="DPlisteUP" />	
+							</p:commandButton>
+						</div>
+						<div class="col-lg-3">
+							<p:commandButton value="Exporter en PDF" ajax="false" style="width:100%" >
+								<p:dataExporter type="pdf" target="DPlisteUP" fileName="listeUniteDeProd" />
+							</p:commandButton>
+						</div>
+						<div class="col-lg-3">
+							<p:commandButton value="Exporter en Excel" ajax="false" style="width:100%" >
+								<p:dataExporter type="csv" target="DPlisteUP" fileName="listeUniteDeProd" />
+							</p:commandButton>
+						</div>
+					</div>
+				</div>
+				<hr></hr>
+				<div class="row">
+					<div class="col-lg-12">
+						<p:dataTable value="#{uniteProductionBean.uniteProductions}" var="up" id="DPlisteUP" >
+							 <p:column headerText="Code">
+							 <h:outputText value="#{up.code}" />
+                       
+					</p:column>
+					
+							<p:column headerText="Nom abrege">
+                         <h:outputText value="#{up.libllUPA}" />
+					</p:column>
+					
+					<p:column headerText="Caract techniques">
+                         <h:outputText value="#{up.caracteristique}" />
+					</p:column>
+					
+					<p:column headerText="Nbr de groupes">
+                         <h:outputText value="#{up.nbegpe}" />
+					</p:column>
+					
+							<p:column headerText="Puissance Max(MW)" >
+                         <h:outputText value="#{up.puissanceMax}" />
+					</p:column>
+							
+							
+							<p:column headerText="Actifs">
+                        <h:outputText value="#{up.actifs}" />
+					</p:column>
+
+						</p:dataTable>
+					</div>
+				</div>
+			</h:form>
+		</h:body>
+	</ui:define>
+</ui:composition>

@@ -1,0 +1,110 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml"
+	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui" xmlns:b="http://bootsfaces.net/ui">
+
+	<ui:define name="content">
+		<h:head>
+			<title>Unité de Production</title>
+		</h:head>
+
+		<h:body>
+			<h:form>
+			<h3>Unité de Production</h3>
+				<div class="row">
+					<div class="card">
+						<div class="form-group col-md-6">
+							<label>Code</label>
+							<p:inputText value="#{uniteProductionBean.uniteProduction.code}"
+								styleClass="form-control" />
+						</div>
+
+						<div class="form-group col-md-6">
+							<label>Libellé</label>
+							<p:inputText
+								value="#{uniteProductionBean.uniteProduction.libllUP}"
+								styleClass="form-control" />
+						</div>
+
+						<div class="form-group col-md-6">
+							<label>Libellé Abrégé</label>
+							<p:inputText
+								value="#{uniteProductionBean.uniteProduction.libllUPA}"
+								styleClass="form-control" />
+						</div>
+
+
+						<div class="form-group col-md-6">
+							<label>Caractéristique</label>
+							<p:inputText
+								value="#{uniteProductionBean.uniteProduction.caracteristique}"
+								styleClass="form-control" />
+						</div>
+
+						<div class="form-group col-md-6">
+							<label>Puissance maximale</label>
+							<p:inputText
+								value="#{uniteProductionBean.uniteProduction.puissanceMax}"
+								styleClass="form-control" />
+						</div>
+
+						<div class="form-group col-md-6">
+							<label>Nombre de groupe</label>
+							<p:inputText
+								value="#{uniteProductionBean.uniteProduction.nbegpe}"
+								styleClass="form-control" />
+						</div>
+						<div class="form-group col-md-6">
+							<label>Groupe actif</label>
+							<p:inputText
+								value="#{uniteProductionBean.uniteProduction.actifs}"
+								styleClass="form-control" />
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="content">
+						<div class="col-lg-6">
+							<b:commandButton styleClass="btn btn-info" style="width:100%" ajax="true"
+								action="#{uniteProductionBean.saveUniteProd}"
+								value="Enregistrer" update="message @form" />
+						</div>
+						<div class="col-lg-6">
+							<b:commandButton styleClass="btn btn-warning" style="width:100%" ajax="true"
+								action="#{uniteProductionBean.supprimer}" value="Supprimer"
+								update="message @form" />
+						</div>
+					</div>
+				</div>
+				<hr></hr>
+				<div class="row">
+					<div class="col-lg-12">
+						<p:dataTable value="#{uniteProductionBean.uniteProductions}"
+							selection="#{uniteProductionBean.upSelected}" rowKey="#{up.id}"
+							selectionMode="single" var="up">
+							<p:ajax event="rowSelect"
+								listener="#{uniteProductionBean.affect}" update="@form" />
+							<p:column headerText="Libellé">
+                         #{up.libllUP}
+					</p:column>
+							<p:column headerText="Puissance Max">
+                         #{up.puissanceMax}
+					</p:column>
+							 
+							<p:column headerText="Nombre de groupes">
+                         #{up.nbegpe}
+					</p:column>
+							<p:column headerText="Actifs">
+                         #{up.actifs}
+					</p:column>
+
+						</p:dataTable>
+					</div>
+				</div>
+			</h:form>
+		</h:body>
+	</ui:define>
+</ui:composition>

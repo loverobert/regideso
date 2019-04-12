@@ -1,0 +1,95 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml"
+	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui" xmlns:b="http://bootsfaces.net/ui">
+	<ui:define name="content">
+		<h:head>
+		
+		</h:head>
+
+		<h:body>
+			<h:form>
+			<h3>Saisie de l'énergie reçue par poste</h3>
+				<div class="row">
+					<div class="form-group col-lg-6">
+						<label>Niveau de mesure par poste</label>
+						<p:autoComplete placeholder="Taper le nom du poste"
+							value="#{enteteMesPostesBean.enteteMesPostes.posteMesure}"
+							var="pm" itemValue="#{pm}" converter="#{convertPosteMesure}"
+							itemLabel="#{!empty pm ? pm.posteTransfo.poste.concat('-').concat(pm.libelle) : ''}"
+							completeMethod="#{enteteMesPostesBean.completePM}">
+
+						</p:autoComplete>
+					</div>
+					<div class="col-lg-6 form-group">
+						<label>Date et heure</label>
+						<p:inputMask mask="99-99-9999 99:99"
+							value="#{enteteMesPostesBean.datelectureSaisie}"></p:inputMask>
+					</div>
+
+					<div class="col-lg-6 form-group">
+						<label>Puissance active</label>
+						<p:inputText
+							value="#{enteteMesPostesBean.enteteMesPostes.puissanceActive}"
+							placeholder="Puissance active" styleClass="form-control" />
+					</div>
+
+					<div class="col-lg-6 form-group">
+						<label>Puissance réactive</label>
+						<p:inputText
+							value="#{enteteMesPostesBean.enteteMesPostes.puissanceReactive}"
+							placeholder="Puissance reactive" styleClass="form-control" />
+					</div>
+
+					<div class="col-lg-6 form-group">
+						<label>Cos Phi</label>
+						<p:inputText value="#{enteteMesPostesBean.enteteMesPostes.cosPhi}"
+							placeholder="Cos phi" styleClass="form-control" />
+					</div>
+
+
+					<div class="col-lg-6 form-group">
+						<label>Tension mesurée</label>
+						<p:inputText
+							value="#{enteteMesPostesBean.enteteMesPostes.tensionMesurE}"></p:inputText>
+					</div>
+					<div class="col-lg-6 form-group">
+						<label>Courant mesuré</label>
+						<p:inputText
+							value="#{enteteMesPostesBean.enteteMesPostes.courantMesurE}"></p:inputText>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-lg-6">
+						<b:commandButton value="Enregistrer"
+							action="#{enteteMesPostesBean.saveEMP}" update="message @form"
+							ajax="true" />
+					</div>
+				</div>
+				<hr></hr>
+				<div class="col-lg-12">
+					<p:dataTable var="entet" rowKey="#{entet.id}" selectionMode="single"
+						value="#{enteteMesPostesBean.enteteMesPostesList}"
+						emptyMessage="Pas d'enregistrement">
+						<p:ajax event="rowSelect" listener="#{enteteMesPostesBean.affect}" update="@form" />
+						<p:column headerText="Poste">
+						#{entet.posteMesure.posteTransfo.poste}
+						</p:column>
+						<p:column headerText="Niveau de mesure">
+						#{entet.posteMesure.libelle}
+						</p:column>
+						<p:column headerText="Date de lecture">
+						#{entet.dateLec}
+						</p:column>
+						<p:column headerText="Puissance réactive">
+						#{entet.puissanceActive}
+						</p:column>
+					</p:dataTable>
+				</div>
+			</h:form>
+		</h:body>
+	</ui:define>
+</ui:composition>

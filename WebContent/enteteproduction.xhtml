@@ -1,0 +1,76 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml"
+	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui" xmlns:b="http://bootsfaces.net/ui">
+	<ui:define name="content">
+		<h:head>
+		</h:head>
+
+		<h:body>
+			<h:form>
+			<h3>Saisie de la charge horaire en MW</h3>
+				<div class="row">
+					<div class="form-group col-lg-6">
+						<label>Unité de production</label>
+						<p:autoComplete placeholder="Taper le nom de l'unité de prod"
+							value="#{enteteProductionBean.enteteProduction.uniteProduction}"
+							var="up" converter="#{convertUnite}" itemValue="#{up}"
+							itemLabel="#{up.libllUP}"
+							completeMethod="#{enteteProductionBean.completePoste}">
+							<p:ajax event="itemSelect"
+								listener="#{enteteProductionBean.affect}" />
+						</p:autoComplete>
+					</div>
+					<div class="col-lg-6 form-group">
+						<label>Date et heure</label>
+						<p:inputMask mask="99-99-9999 99:99"
+							value="#{enteteProductionBean.datelectureSaisie}"></p:inputMask>
+					</div>
+
+					<div class="col-lg-6 form-group">
+						<label>Puissance active</label>
+						<p:inputText
+							value="#{enteteProductionBean.enteteProduction.puissanceActive}"
+							placeholder="code niv mesure" styleClass="form-control" />
+					</div>
+					<div class="col-lg-6 form-group">
+						<label>Puissance réactive</label>
+						<p:inputText
+							value="#{enteteProductionBean.enteteProduction.puissanceReactive}"
+							placeholder="code niv mesure" styleClass="form-control" />
+					</div>
+					<div class="col-lg-6">
+						<b:commandButton value="Enregistrer"
+							action="#{enteteProductionBean.saveEnteteProd}"
+							update="message @form" ajax="true" />
+					</div>
+				</div>
+				<hr></hr>
+				<div class="col-lg-12">
+					<p:dataTable var="ep" rowKey="#{ep.id}" selectionMode="single"
+						selection="#{enteteProductionBean.enteteProductionSelected}"
+						value="#{enteteProductionBean.enteteProductions}"
+						emptyMessage="Pas d'enregistrement">
+						<p:ajax event="rowSelect" listener="#{enteteProductionBean.affect}"
+							update="@form" />
+						<p:column headerText="Unité de production">
+						   #{ep.uniteProduction.libllUP}
+						</p:column>
+						<p:column headerText="Date de lecture">
+						   #{ep.dateLecture}
+						</p:column>
+						<p:column headerText="Puissance active">
+						   #{ep.puissanceActive}
+						</p:column>
+						<p:column headerText="Puissance réactive">
+						   #{ep.puissanceReactive}
+						</p:column>
+					</p:dataTable>
+				</div>
+			</h:form>
+		</h:body>
+	</ui:define>
+</ui:composition>

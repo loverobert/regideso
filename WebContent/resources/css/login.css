@@ -1,0 +1,32 @@
+@CHARSET "ISO-8859-1";
+
+body {
+	font-size:14px;
+	background-color: #1a96ff;
+	background-image: -webkit-gradient(radial, center center, 0, center center, 460, from(#ffffff
+		), to(#1a96ff));
+	/* background-image: -webkit-radial-gradient(circle,#ffffff,#1a96ff); */
+	background-image: -moz-radial-gradient(circle, #ffffff, #1a96ff);
+	background-image: -o-radial-gradient(circle, #ffffff, #1a96ff);
+	/* background-image: radial-gradient(circle,#ffffff,#1a96ff); */
+	/* background-repeat: no-repeat; */
+	text-align: center;
+	overflow:auto;
+	background:#FFFFFF;	
+}
+
+.panel {
+	width: 400px;
+	margin: auto;
+	margin-top:180px;
+	padding: 20px;
+	
+}
+
+.panelG {
+	margin: auto;
+}
+
+.btn {
+	background-image: linear-gradient(to bottom, #2384d3, #15497c);
+}

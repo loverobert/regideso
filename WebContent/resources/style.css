@@ -1,0 +1,118 @@
+#body {
+	margin: 0px;
+	padding: 0;
+}
+
+.resultatcalcul {
+	background-color: #d9d9d9;
+	font-style: italic;
+}
+
+ul.ui-selectonemenu-panel .ui-selectonemenu-list {
+	color: red;
+	width: 300px;
+	background-color: red;
+}
+
+.ui-selectonemenu-panel .ui-selectonemenu-list {
+	padding: 0.4em;
+	border: 0 none;
+	width: 465px;
+}
+
+#scrollUpCustom {
+	bottom: 65px;
+	right: 18px;
+	width: 38px; /* width of the custom image */
+	height: 38px; /* height of the custom image */
+	outline: none;
+}
+
+.ui-datagrid-content {
+	border: none !important;
+}
+
+.ui-panel .ui-panel-content {
+	border: none !important;
+}
+
+.btn-circle {
+	width: 30px;
+	height: 30px;
+	text-align: center;
+	padding: 6px 0;
+	font-size: 12px;
+	line-height: 1.428571429;
+	border-radius: 50% !important;
+}
+
+.innerdiv {
+	height: 100px !important;
+	width: 40px !important;
+	max-width: 40px !important;
+	max-height: 100px !important;
+	/* border: 1px #000000 solid; */
+}
+
+.innerdiv2 {
+	height: 100px !important;
+	width: 100% !important;
+	max-width: 120px !important;
+	max-height: 100px !important;
+	margin-top: -14px !important;
+	/* border: 1px #000000 solid; */
+}
+
+.text-resto {
+	color: #0099ff !important;
+}
+
+.arena-size {
+	max-width: 120px !important;
+	width: 100% !important;
+}
+
+.arena-pic-size {
+	width: 130px;
+	height: 130px;
+	border-radius: 50%;
+}
+
+.arena-pic-size2 {
+	width: 50px;
+	height: 50px;
+	border-radius: 50%;
+}
+
+.fixed {
+	position: fixed;
+	background: #fff;
+	z-index: 10;
+	width: 100%;
+}
+
+.clienttab {
+	display: block;
+	position:relative;
+	left:55px;
+	top:10px;
+	width: 40px;
+	height: 40px;
+	color : #ffffff;
+	background-color: #004d4d;
+	border-radius:50%;
+	box-shadow: 0px 8px 10px 0px #004d4d;
+}
+.clientshow{
+	text-align: center;
+	line-height: 40px;
+	color: #ffffff;
+	vertical-align: middle;
+}
+.ui-inputfield{
+	width: 100% !important;
+	height:40px !important;
+}
+.ui-autocomplete{
+	width: 100% !important;
+}
